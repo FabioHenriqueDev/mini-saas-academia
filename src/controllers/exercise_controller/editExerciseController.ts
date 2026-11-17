@@ -5,9 +5,12 @@ import { ExercisesErrors } from "../../errors/exerciseErrors";
 
 
 export const editExercisebyID: RequestHandler = async (req, res) => {
-    const { id_user, id_exercise, exercise_name, description, series, repetitions } = req.body;
+    let { id } = req.params as { id: string};
+    const  id_exercise = Number(id);
+    
+    const { id_user, exercise_name, description, series, repetitions } = req.body;
     const idPersonal = req.user.id;
-    console.log(idPersonal)
+    console.log(idPersonal);
 
     try{
        const exerciseEdited = await ExerciseService.editExerciseById(

@@ -6,6 +6,7 @@ export type IExerciseRepository = {
     createExercise(exercise: ExerciseEntities): Promise<ExerciseEntities>
     deleteExerciseById(id: number): Promise<Exercise>
     findExerciseById(id: number): Promise<Exercise | null>
+    findExercisesByUserId(id_user: number): Promise<Exercise[]>
     editExerciseById(id: number, exercise: ExerciseEntities): Promise<Exercise>
 }
 
@@ -65,15 +66,21 @@ export const ExerciseRepository: IExerciseRepository = {
 
     editExerciseById: async (id, exercise) => {
         return prisma.exercise.update({
-        where: { id },
-        data: {
-            exercise_name: exercise.exercise_name,
-            series: exercise.series,
-            repetitions: exercise.repetitions,
-            description: exercise.description,
-            id_personal: exercise.id_personal,
-            id_user: exercise.id_user
-        }
-    })
+            where: { id },
+            data: {
+                exercise_name: exercise.exercise_name,
+                series: exercise.series,
+                repetitions: exercise.repetitions,
+                description: exercise.description,
+                id_personal: exercise.id_personal,
+                id_user: exercise.id_user
+            }
+        })
+    },
+
+    findExercisesByUserId: async (id_user) => {
+        return prisma.exercise.findMany({
+            where: {id_user}
+        })
     }
 }
