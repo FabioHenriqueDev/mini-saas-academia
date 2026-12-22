@@ -6,7 +6,7 @@ export type Exercise = z.infer<typeof schemaExercise>;
 const schemaExercise = z.object({
     id_user: z.number('Needed ID of User').int().positive(),
     id_personal: z.number('Needed ID of Personal').int().positive(),
-    exercise_name: z.string().min(5, 'Exercise name needed to be 5 characters.'),
+    exercise_name: z.string().min(5, 'Exercise name needed to be 5 characters.').toLowerCase(),
     description: z.string().nullable().optional(),
     series: z.number('Please fill in the series field.').int().positive(),
     repetitions: z.number('Please fill in the repetitions field.').int().positive()  

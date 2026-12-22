@@ -7,16 +7,10 @@ import { generateToken } from "../../utils/generateToken";
 type LoginServiceResponse = {
     token: string
     expiresIn: string
-    user: {
-        id: number
-        name: string
-        email: string
-        personal: boolean
-    }
 }
 
 export const loginUser = async (email: string, password: string, repository: IUserRepository): Promise<LoginServiceResponse> => {
-    loginUserSchema(email, password);
+    await loginUserSchema(email, password);
 
     const user = await repository.findByEmail(email);
     if (!user) throw new UserErrors('IncorretCredentialsExeption', 'Incorret credentials', 401);
@@ -25,16 +19,10 @@ export const loginUser = async (email: string, password: string, repository: IUs
 
     if(!passwordIsValid) throw new UserErrors('IncorretCredentialsExeption', 'Incorret credentials', 401);
     
-    const token = generateToken({id: user.id, personal: user.personal});
+    const token = generateToken({id: user.id, name: user.name, personal: user.personal});
 
     return {
         token,
-        expiresIn: "1d",
-        user: {
-            id: user.id,
-            name: user.name,
-            email: user.email,
-            personal: user.personal
-        }
+        expiresIn: "1d"
     };
 };

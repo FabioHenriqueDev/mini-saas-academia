@@ -6,6 +6,7 @@ type IJwtPayload = z.infer<typeof jwtPayloadSchema>
 
 const jwtPayloadSchema = z.object({
     id: z.number('The id needed to be a number.'),
+    name: z.string(),
     personal: z.boolean('The personal needed to be a boolean.')
 });
 
@@ -25,6 +26,7 @@ export const verifyJwtMiddleware: RequestHandler = (req, res, next) => {
 
         req.user = {
             id: decodedJwt.id,
+            name: decodedJwt.name,
             personal: decodedJwt.personal
         };
 

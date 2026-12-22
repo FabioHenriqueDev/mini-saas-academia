@@ -10,6 +10,7 @@ import { createExercise } from "../controllers/exercise_controller/createExercis
 import { deleteExerciseById } from "../controllers/exercise_controller/deleteExerciseByIdController";
 import { editExercisebyID } from "../controllers/exercise_controller/editExerciseController";
 import { getExerciseByID } from "../controllers/exercise_controller/getExerciseByIdController";
+import { me } from "../controllers/user_controller/userGetMeController";
 
 const router = Router();
 
@@ -17,12 +18,15 @@ const router = Router();
 router.post('/users', createUser);
 router.post('/users/login', loginUser);
 
+
 // Rota que vai exigir autenticação
-router.put('/users', verifyJwtMiddleware, editUserByID);
+router.put('/users', verifyJwtMiddleware, editUserByID)
+router.get('/users/me', verifyJwtMiddleware, me)
 
 // Rota que vai exigir autenticação e ser um personal training
 router.get('/users/cpf/:cpf', verifyJwtMiddlewarePersonal, getUserByCpf);
 router.get('/users/:id', verifyJwtMiddlewarePersonal, getUserById);
+
 
 // EXERCICES:
 router.post('/exercises', verifyJwtMiddlewarePersonal, createExercise)
@@ -30,4 +34,4 @@ router.delete('/exercises/:id', verifyJwtMiddlewarePersonal, deleteExerciseById)
 router.put('/exercises/:id', verifyJwtMiddlewarePersonal, editExercisebyID)
 router.get('/exercises/:id', verifyJwtMiddleware, getExerciseByID)
 
-export default router; 
+export default router;  

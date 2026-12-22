@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken';
 
 type ITokenPayload = {
     id: number;
+    name: string;
     personal: boolean;
 };
 
